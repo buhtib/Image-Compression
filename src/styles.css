@@ -1,0 +1,478 @@
+:root {
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #18202a;
+  background: #f6f7f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0;
+}
+
+/* 基础重置：统一盒模型、字体继承和按钮焦点状态。 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(21, 154, 117, 0.25);
+  outline-offset: 2px;
+}
+
+/* 页面外壳：为本地工具提供清爽的居中工作区。 */
+.app-shell {
+  min-height: 100vh;
+  padding: 32px 20px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(246, 247, 249, 0.96)),
+    #f6f7f9;
+}
+
+.workspace {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+}
+
+/* 顶部信息区：展示产品标题和整体压缩统计。 */
+.headline {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #496170;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 42px;
+  line-height: 1.08;
+  color: #141a21;
+}
+
+.summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.summary-strip span {
+  padding: 8px 10px;
+  border: 1px solid #d9e1e7;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #344755;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 上传区：承载拖拽、点击选择和拖拽高亮动效。 */
+.upload-zone {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+  min-height: 168px;
+  padding: 26px;
+  border: 1px solid #d9e1e7;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgba(34, 43, 54, 0.08);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.upload-zone:hover,
+.upload-zone:focus-visible,
+.upload-zone.is-dragging {
+  border-color: #159a75;
+  box-shadow: 0 22px 56px rgba(21, 154, 117, 0.16);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.file-input {
+  display: none;
+}
+
+.upload-mark {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid #cbe5dc;
+  border-radius: 8px;
+  background: #edf9f5;
+  color: #0f8766;
+}
+
+.upload-copy {
+  min-width: 0;
+}
+
+.upload-copy h2 {
+  margin-bottom: 8px;
+  color: #141a21;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.upload-copy p {
+  color: #5a6a78;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* 按钮体系：统一图标按钮、下载按钮和批量操作按钮的交互。 */
+.primary-action,
+.ghost-action,
+.download-action,
+.icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.primary-action {
+  padding: 0 18px;
+  background: #111827;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.primary-action:hover,
+.download-action:hover,
+.ghost-action:hover:not(:disabled),
+.icon-action:hover {
+  transform: translateY(-1px);
+}
+
+/* 批量工具栏：展示文件数量、总体压缩结果和批量操作。 */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 18px 0 12px;
+  color: #445461;
+}
+
+.toolbar strong {
+  color: #141a21;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.ghost-action {
+  padding: 0 14px;
+  border: 1px solid #d9e1e7;
+  background: #ffffff;
+  color: #263440;
+  font-weight: 800;
+}
+
+.ghost-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ghost-action.danger {
+  color: #a23b3b;
+}
+
+/* 文件任务列表：每张图片对应一个任务卡片。 */
+.task-list {
+  display: grid;
+  gap: 12px;
+}
+
+.task-card {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid #dfe6eb;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(30, 39, 49, 0.06);
+}
+
+/* 任务状态：用边框颜色区分完成和失败。 */
+.task-card.status-done {
+  border-color: #c8e7da;
+}
+
+.task-card.status-error {
+  border-color: #f0c7c7;
+}
+
+/* 预览图：固定比例，避免图片尺寸影响布局。 */
+.thumb {
+  width: 92px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #eef2f5;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 任务主体：文件名、大小指标、状态和下载入口。 */
+.task-main {
+  min-width: 0;
+}
+
+.task-heading,
+.task-footer,
+.metrics,
+.state-line {
+  display: flex;
+  align-items: center;
+}
+
+.task-heading {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.file-name-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  color: #24313b;
+}
+
+.file-name-row svg {
+  flex: 0 0 auto;
+  color: #0f8766;
+}
+
+.file-name-row h3 {
+  overflow: hidden;
+  color: #141a21;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon-action {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  background: transparent;
+  color: #778592;
+}
+
+.icon-action:hover {
+  background: #f0f3f5;
+  color: #263440;
+}
+
+.metrics {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 9px 0 12px;
+  color: #586a79;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.metrics span {
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #f2f5f7;
+}
+
+/* 进度条：压缩过程中平滑展示上传与处理进度。 */
+.progress-track {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e8edf1;
+}
+
+.progress-track span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0f8766, #2878c7);
+  transition: width 220ms ease;
+}
+
+/* 任务底部状态：展示当前状态文案和单文件下载按钮。 */
+.task-footer {
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.state-line {
+  min-width: 0;
+  gap: 7px;
+  color: #415260;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.status-done .state-line {
+  color: #0f8766;
+}
+
+.status-error .state-line {
+  color: #b23b3b;
+}
+
+.state-line span {
+  overflow-wrap: anywhere;
+}
+
+.download-action {
+  min-height: 36px;
+  padding: 0 12px;
+  background: #eaf7f2;
+  color: #0f8766;
+  font-weight: 800;
+}
+
+/* 加载旋转和列表进入动效，让批量处理过程更清楚。 */
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+.task-list-enter-active,
+.task-list-leave-active {
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.task-list-enter-from,
+.task-list-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 移动端适配：改为单列布局，避免文字和按钮拥挤。 */
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 20px 14px;
+  }
+
+  .headline,
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .summary-strip {
+    justify-content: flex-start;
+  }
+
+  .upload-zone {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .upload-mark {
+    width: 64px;
+    height: 64px;
+  }
+
+  .primary-action,
+  .toolbar-actions,
+  .ghost-action {
+    width: 100%;
+  }
+
+  .task-card {
+    grid-template-columns: 70px 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .thumb {
+    width: 70px;
+  }
+
+  .task-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .download-action {
+    width: 100%;
+  }
+}
